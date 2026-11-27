@@ -1,13 +1,18 @@
+
 %{
 #include<stdio.h>
 #include<string.h>
 int max=0;
+char longest[100];
 %}
 
 %%
 [a-zA-Z]+ {
-    if(yyleng>max)
+    if(yyleng > max)
+    {
         max=yyleng;
+        strcpy(longest,yytext);
+    }
 }
 [ \t\n]+ ;
 . ;
@@ -15,9 +20,11 @@ int max=0;
 
 int main()
 {
-    printf("Enter sentence:\n");
+    printf("Enter a sentence:\n");
     yylex();
-    printf("Longest word length = %d\n",max);
+
+    printf("Longest word: %s\n",longest);
+    printf("Length: %d\n",max);
     return 0;
 }
 

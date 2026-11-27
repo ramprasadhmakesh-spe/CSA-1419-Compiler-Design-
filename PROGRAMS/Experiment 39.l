@@ -1,37 +1,32 @@
+
 %{
 #include<stdio.h>
 #include<string.h>
-char old[50],new[50];
+char oldword[50],newword[50];
 %}
 
 %%
 [a-zA-Z]+ {
-    if(strcmp(yytext,old)==0)
-        printf("%s",new);
+    if(strcmp(yytext,oldword)==0)
+        printf("%s",newword);
     else
         printf("%s",yytext);
 }
-. {ECHO;}
+\n {printf("\n");}
+. {printf("%s",yytext);}
 %%
 
 int main()
 {
-    printf("Enter old word:\n");
-    scanf("%s",old);
+    printf("Enter old word: ");
+    scanf("%s",oldword);
 
-    printf("Enter new word:\n");
-    scanf("%s",new);
+    printf("Enter new word: ");
+    scanf("%s",newword);
 
-    yyin=fopen("input.txt","r");
-
-    if(yyin==NULL)
-    {
-        printf("File not found");
-        return 1;
-    }
-
+    printf("Enter file content:\n");
     yylex();
-    fclose(yyin);
+
     return 0;
 }
 

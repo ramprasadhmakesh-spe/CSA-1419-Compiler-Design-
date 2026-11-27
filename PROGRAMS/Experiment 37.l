@@ -1,3 +1,4 @@
+
 %{
 #include<stdio.h>
 #include<string.h>
@@ -16,14 +17,14 @@ char word[50];
 
 int main()
 {
-    printf("Enter word:\n");
+    printf("Enter the word: ");
     scanf("%s",word);
     getchar();
 
-    printf("Enter sentence:\n");
+    printf("Enter the sentence:\n");
     yylex();
 
-    printf("Frequency = %d\n",count);
+    printf("Frequency of %s = %d\n",word,count);
     return 0;
 }
 
