@@ -1,0 +1,20 @@
+%{
+#include <stdio.h>
+%}
+
+%%
+[A-Z]+              { printf("Capital Word: %s\n", yytext); }
+[a-zA-Z0-9]+        { /* Ignore mixed-case, lowercase, or alphanumeric words */ }
+[ \t\n]+            { /* Ignore whitespace */ }
+.                   { /* Ignore punctuation and symbols */ }
+%%
+
+int yywrap() {
+    return 1;
+}
+
+int main() {
+    printf("Enter input text (Press Ctrl+D or Ctrl+Z to stop):\n");
+    yylex();
+    return 0;
+}
